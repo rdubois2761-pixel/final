@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RD Marketing Agency</title>
+    <meta name="description" content="RD Marketing Agency — brand scaling with paid ads, clean funnels, and focused execution." />
+
+    <style>
+      :root {
+        --bg: #000;
+        --gold: #d6b35a;
+        --text: rgba(255, 255, 255, 0.95);
+        --muted: rgba(255, 255, 255, 0.7);
+        --muted2: rgba(255, 255, 255, 0.5);
+        --border: rgba(255, 255, 255, 0.08);
+        --borderHover: rgba(255, 255, 255, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+          "Apple Color Emoji", "Segoe UI Emoji";
+        overflow-x: hidden;
+        overscroll-behavior: none; /* prevent white overscroll */
+        min-height: 100vh;
+        text-rendering: geometricPrecision;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+          "Apple Color Emoji", "Segoe UI Emoji";
+        overflow-x: hidden;
+        text-rendering: geometricPrecision;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Clean black background — Brez-style (no glow) */
+      .bg {
+        display: none;
+      }
+
+      /* Layout */
+      .wrap {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        background: #000; /* ensure full black */
+      }
+
+      .container {
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+
+      @media (min-width: 640px) {
+        .container {
+          padding: 0 24px;
+        }
+      }
+
+      /* Header */
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        background: #000;
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 0; /* py-3 */
+      }
+
+      @media (min-width: 640px) {
+        .header-inner {
+          padding: 16px 0; /* sm:py-4 */
+        }
+      }
+
+      .brand {
+        font-size: 14px;
+        font-weight: 650;
+        letter-spacing: 0.2px;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-radius: 16px;
+        padding: 10px 16px;
+        font-size: 14px;
+        font-weight: 650;
+        text-decoration: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+          background 300ms cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+          color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @media (min-width: 640px) {
+        .btn {
+          padding: 12px 20px;
+        }
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .btn-primary {
+        background: var(--gold);
+        color: #000;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+      }
+
+      .btn-primary:hover {
+        background: #caa84f; /* slightly darker gold */
+        transform: translateY(-1px);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: #fff;
+        border: 1px solid var(--border);
+      }
+
+      .btn-ghost:hover {
+        border-color: var(--borderHover);
+        background: rgba(255, 255, 255, 0.04);
+        transform: translateY(-1px);
+      }
+
+      .arrow {
+        width: 16px;
+        height: 16px;
+        transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .btn:hover .arrow {
+        transform: translateX(2px);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 56px 0;
+      }
+
+      @media (min-width: 640px) {
+        .hero {
+          padding: 96px 0;
+        }
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .spark {
+        width: 14px;
+        height: 14px;
+        color: var(--gold);
+      }
+
+      h1 {
+        margin: 18px 0 0;
+        max-width: 760px;
+        font-size: 32px;
+        line-height: 1.08;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+
+      @media (min-width: 640px) {
+        h1 {
+          font-size: 52px;
+        }
+      }
+
+      .gold {
+        color: var(--gold);
+      }
+
+      .sub {
+        margin-top: 14px;
+        max-width: 560px;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--muted);
+        text-wrap: pretty;
+      }
+
+      @media (min-width: 640px) {
+        .sub {
+          font-size: 16px;
+        }
+      }
+
+      .cta-row {
+        margin-top: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      @media (min-width: 640px) {
+        .cta-row {
+          flex-direction: row;
+          align-items: center;
+        }
+      }
+
+      .micro {
+        font-size: 12px;
+        color: var(--muted2);
+      }
+
+      .btn-wide {
+        width: 100%;
+      }
+
+      @media (min-width: 640px) {
+        .btn-wide {
+          width: auto;
+        }
+      }
+
+      .pills {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 12px;
+        transition: background 300ms cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .tag:hover {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: var(--borderHover);
+      }
+
+      /* Sections */
+      .section {
+        padding: 56px 0;
+      }
+
+      @media (min-width: 640px) {
+        .section {
+          padding: 80px 0;
+        }
+      }
+
+      .section h2 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      @media (min-width: 640px) {
+        .section h2 {
+          font-size: 30px;
+        }
+      }
+
+      .section p.lead {
+        margin: 12px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.6;
+        max-width: 560px;
+      }
+
+      @media (min-width: 640px) {
+        .section p.lead {
+          font-size: 16px;
+        }
+      }
+
+      .grid {
+        margin-top: 24px;
+        display: grid;
+        gap: 14px;
+      }
+
+      @media (min-width: 768px) {
+        .grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+          margin-top: 40px;
+        }
+      }
+
+      .card {
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        background: transparent;
+        padding: 20px;
+        transition: transform 250ms ease, border-color 250ms ease;
+      }
+
+      @media (min-width: 640px) {
+        .card {
+          padding: 24px;
+        }
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: var(--borderHover);
+      }
+
+      .card h3 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .card p {
+        margin: 8px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .list {
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 8px;
+        color: rgba(255, 255, 255, 0.76);
+        font-size: 14px;
+      }
+
+      .li {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        line-height: 1.25;
+      }
+
+      .check {
+        width: 16px;
+        height: 16px;
+        margin-top: 1px;
+        color: var(--gold);
+        flex: 0 0 auto;
+      }
+
+      /* Footer */
+      .footer {
+        border-top: 1px solid var(--border);
+        background: #000;
+      }
+
+      .footer-inner {
+        padding: 28px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      @media (min-width: 640px) {
+        .footer-inner {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          gap: 20px;
+          padding: 36px 0;
+        }
+      }
+
+      .icon-row {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .ig-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.6);
+        text-decoration: none;
+        transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .ig-link:hover {
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .ig {
+        width: 16px;
+        height: 16px;
+        color: currentColor;
+      }
+
+      .copyright {
+        padding-bottom: 28px;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      /* Subtle entry animation */
+      .reveal {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+          transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Reduce motion */
+      @media (prefers-reduced-motion: reduce) {
+        .btn,
+        .tag,
+        .card,
+        .reveal {
+          transition: none !important;
+        }
+        .btn:hover .arrow {
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="bg">
+      <div class="g1"></div>
+      <div class="g2"></div>
+      <div class="fade"></div>
+    </div>
+
+    <div class="wrap">
+      <header class="header">
+        <div class="container">
+          <div class="header-inner">
+            <div class="brand">RD Marketing Agency</div>
+            <a class="btn btn-ghost" href="https://calendly.com/rdmarketinggagency/30min">
+              <span class="cta-long">Book your 15-minute slot</span>
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M5 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="container">
+            <div class="pill reveal">
+              <svg class="spark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2l1.2 5.2L18 8l-4.8 0.8L12 14l-1.2-5.2L6 8l4.8-0.8L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M19 13l.7 3 2.3.4-2.3.4-.7 3-.7-3-2.3-.4 2.3-.4.7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              </svg>
+              Built for brands that want scale — without the noise
+            </div>
+
+            <h1 class="reveal">
+              We scale brands with paid ads, <span class="gold">clean funnels</span>, and focused execution.
+            </h1>
+
+            <p class="sub reveal">
+              No fluff. No bloated retainers. Just systems that turn attention into revenue.
+            </p>
+
+            <div class="cta-row reveal">
+              <a class="btn btn-primary btn-wide" href="https://calendly.com/rdmarketinggagency/30min">
+                <span>Book your 15-minute slot</span>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M5 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <div class="micro">Limited client slots</div>
+            </div>
+
+            <div class="pills reveal">
+              <span class="tag">Paid ads & funnels</span>
+              <span class="tag">Service & product brands</span>
+              <span class="tag">Focused on testing & scale</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="services">
+          <div class="container">
+            <h2 class="reveal">Services</h2>
+            <p class="lead reveal">Clear services. No overcomplication.</p>
+
+            <div class="grid">
+              <article class="card reveal">
+                <h3>Paid ads</h3>
+                <p>Meta + Instagram ads with a clean testing system.</p>
+                <ul class="list">
+                  <li class="li">
+                    <svg class="check" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Offer + funnel strategy
+                  </li>
+                  <li class="li">
+                    <svg class="check" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Creative testing
+                  </li>
+                  <li class="li">
+                    <svg class="check" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Weekly optimization
+                  </li>
+                </ul>
+              </article>
+
+              <article class="card reveal">
+                <h3>Landing pages</h3>
+                <p>Minimal luxury pages that load fast and convert.</p>
+                <ul class="list">
+                  <li class="li">
+                    <svg class="check" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Copy + layout
+                  </li>
+                  <li class="li">
+                    <svg class="check" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Tracking-ready
+                  </li>
+                  <li class="li">
+                    <svg class="check" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Lead capture
+                  </li>
+                </ul>
+              </article>
+
+              <article class="card reveal">
+                <h3>Scaling systems</h3>
+                <p>Positioning, messaging, and a growth roadmap.</p>
+                <ul class="list">
+                  <li class="li">
+                    <svg class="check" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Positioning
+                  </li>
+                  <li class="li">
+                    <svg class="check" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Content direction
+                  </li>
+                  <li class="li">
+                    <svg class="check" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Roadmap + SOPs
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="apply">
+          <div class="container">
+            <h2 class="reveal">Ready to move?</h2>
+            <p class="lead reveal">Book your 15-minute slot.</p>
+            <div class="cta-row reveal">
+              <a class="btn btn-primary btn-wide" href="https://calendly.com/rdmarketinggagency/30min">
+                <span>Book your 15-minute slot</span>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M5 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  <path d="M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <div class="micro">Limited client slots</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-inner">
+            <div class="brand">RD Marketing Agency</div>
+            <div class="icon-row">
+              <a href="https://www.instagram.com/rd_.marketingagency/" target="_blank" rel="noreferrer" aria-label="RD Marketing Agency Instagram" class="ig-link">
+                <svg class="ig" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M17.5 6.5h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="copyright">© <span id="year"></span> RD Marketing Agency</div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // Year
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+
+      // Apple-like reveal on scroll
+      const els = Array.from(document.querySelectorAll(".reveal"));
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) e.target.classList.add("show");
+          }
+        },
+        { threshold: 0.12 }
+      );
+      els.forEach((el) => io.observe(el));
+
+      // Mobile header CTA text
+      const mq = window.matchMedia("(max-width: 639px)");
+      const headerCta = document.querySelector(".cta-long");
+      const setCta = () => {
+        if (!headerCta) return;
+        headerCta.textContent = mq.matches ? "Book 15-min slot" : "Book your 15-minute slot";
+      };
+      setCta();
+      mq.addEventListener?.("change", setCta);
+    </script>
+  </body>
+</html>
